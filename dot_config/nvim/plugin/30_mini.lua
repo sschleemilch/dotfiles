@@ -5,6 +5,7 @@ now(function()
     MiniIcons.tweak_lsp_kind()
 end)
 
+
 now(function()
     local ignore = {
         'ltex_plus',
