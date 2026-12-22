@@ -32,6 +32,21 @@ vim.opt.fillchars = {
     fold = ' ',
 }
 
+vim.o.completeopt = 'menu,popup,menuone,noinsert,nosort'
+
+function _G.FindFiles(cmdarg, _cmdcomplete)
+    local fnames = vim.fn.systemlist('fd --hidden --type file --color never --follow')
+    if #cmdarg == 0 then
+        return fnames
+    else
+        return vim.fn.matchfuzzy(fnames, cmdarg)
+    end
+end
+
+vim.o.findfunc = 'v:lua.FindFiles'
+
+vim.o.grepprg = 'rg --vimgrep --hidden --smart-case'
+
 -- Max completion menu entries
 vim.o.pumheight = 15
 vim.o.pumborder = 'single'
